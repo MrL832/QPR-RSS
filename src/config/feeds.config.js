@@ -128,6 +128,35 @@ export const DEFAULT_FEEDS = [
     enabled: true,
   },
 
+  // --- Category B2: Site-scoped mainstream Google News bridges ---------------
+  // The broad feeds above rarely surface a QPR headline moment-to-moment, so
+  // these Google News bridges query each outlet directly and reliably return
+  // real QPR coverage.
+  {
+    id: 'gn-bbc',
+    name: 'BBC Sport (QPR)',
+    url: 'https://news.google.com/rss/search?q=site:bbc.co.uk+QPR&hl=en-GB&gl=GB&ceid=GB:en',
+    category: 'mainstream',
+    type: 'rss',
+    enabled: true,
+  },
+  {
+    id: 'gn-sky',
+    name: 'Sky Sports (QPR)',
+    url: 'https://news.google.com/rss/search?q=site:skysports.com+QPR&hl=en-GB&gl=GB&ceid=GB:en',
+    category: 'mainstream',
+    type: 'rss',
+    enabled: true,
+  },
+  {
+    id: 'gn-guardian',
+    name: 'The Guardian (QPR)',
+    url: 'https://news.google.com/rss/search?q=site:theguardian.com+%22Queens+Park+Rangers%22&hl=en-GB&gl=GB&ceid=GB:en',
+    category: 'mainstream',
+    type: 'rss',
+    enabled: true,
+  },
+
   // --- Category C: Site-scoped Google News bridges --------------------------
   {
     id: 'gn-official',
