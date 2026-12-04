@@ -16,6 +16,18 @@ export const QPR_FILTER_KEYWORDS = [
 ];
 
 /**
+ * Stricter list for the Google News bridges.
+ *
+ * Google News RSS ignores the `site:` operator when combined with a keyword —
+ * e.g. `q=site:skysports.com QPR` returns Sky Sports' *entire* latest feed
+ * rather than QPR-only articles. We therefore filter those results client-side.
+ * "Hoops" is dropped here because it is also Celtic's nickname and would let
+ * unrelated Scottish Premiership articles through; QPR items almost always
+ * name the club as "QPR" or "Queens Park Rangers".
+ */
+export const QPR_GN_KEYWORDS = ['QPR', 'Queens Park Rangers', 'Loftus Road', "R's"];
+
+/**
  * Category identifiers. Also drives the tab / pill grouping in the UI.
  *   mainstream – national / broadcast football coverage (broad feeds)
  *   official   – club or club-scoped outlets
@@ -130,14 +142,16 @@ export const DEFAULT_FEEDS = [
 
   // --- Category B2: Site-scoped mainstream Google News bridges ---------------
   // The broad feeds above rarely surface a QPR headline moment-to-moment, so
-  // these Google News bridges query each outlet directly and reliably return
-  // real QPR coverage.
+  // these Google News bridges query each outlet directly. Google News ignores
+  // the `site:` operator here (see QPR_GN_KEYWORDS), so results are filtered
+  // client-side to keep only genuine QPR articles.
   {
     id: 'gn-bbc',
     name: 'BBC Sport (QPR)',
     url: 'https://news.google.com/rss/search?q=site:bbc.co.uk+QPR&hl=en-GB&gl=GB&ceid=GB:en',
     category: 'mainstream',
     type: 'rss',
+    filterKeywords: QPR_GN_KEYWORDS,
     enabled: true,
   },
   {
@@ -146,6 +160,7 @@ export const DEFAULT_FEEDS = [
     url: 'https://news.google.com/rss/search?q=site:skysports.com+QPR&hl=en-GB&gl=GB&ceid=GB:en',
     category: 'mainstream',
     type: 'rss',
+    filterKeywords: QPR_GN_KEYWORDS,
     enabled: true,
   },
   {
@@ -154,6 +169,7 @@ export const DEFAULT_FEEDS = [
     url: 'https://news.google.com/rss/search?q=site:theguardian.com+%22Queens+Park+Rangers%22&hl=en-GB&gl=GB&ceid=GB:en',
     category: 'mainstream',
     type: 'rss',
+    filterKeywords: QPR_GN_KEYWORDS,
     enabled: true,
   },
 
@@ -172,6 +188,7 @@ export const DEFAULT_FEEDS = [
     url: 'https://news.google.com/rss/search?q=site:mylondon.news+QPR&hl=en-GB&gl=GB&ceid=GB:en',
     category: 'official',
     type: 'rss',
+    filterKeywords: QPR_GN_KEYWORDS,
     enabled: true,
   },
   {
@@ -180,6 +197,7 @@ export const DEFAULT_FEEDS = [
     url: 'https://news.google.com/rss/search?q=site:standard.co.uk+QPR&hl=en-GB&gl=GB&ceid=GB:en',
     category: 'official',
     type: 'rss',
+    filterKeywords: QPR_GN_KEYWORDS,
     enabled: true,
   },
   {
@@ -188,6 +206,7 @@ export const DEFAULT_FEEDS = [
     url: 'https://news.google.com/rss/search?q=%22Queens+Park+Rangers%22+OR+%22QPR%22+football&hl=en-GB&gl=GB&ceid=GB:en',
     category: 'official',
     type: 'rss',
+    filterKeywords: QPR_GN_KEYWORDS,
     enabled: true,
   },
 
