@@ -72,7 +72,7 @@ export function useFeedConfig() {
         id: `custom-${Date.now()}`,
         name: (name || '').trim() || normalizedUrl.replace(/^https?:\/\//, '').split('/')[0],
         url: normalizedUrl,
-        category: category || (type === 'youtube' ? 'video' : type === 'podcast' ? 'podcast' : 'fan'),
+        category: category || 'fan',
         type,
         enabled: true,
         custom: true,

@@ -32,18 +32,14 @@ export const QPR_GN_KEYWORDS = ['QPR', 'Queens Park Rangers', 'Loftus Road', "R'
  *   mainstream – national / broadcast football coverage (broad feeds)
  *   official   – club or club-scoped outlets
  *   fan        – fan sites, blogs & opinion
- *   podcast    – audio shows (enclosure / itunes:duration)
- *   video      – YouTube & video channels
  */
-export const CATEGORIES = ['mainstream', 'official', 'fan', 'podcast', 'video'];
+export const CATEGORIES = ['mainstream', 'official', 'fan'];
 
 /** Human readable labels for the category pills. */
 export const CATEGORY_LABELS = {
   mainstream: 'Mainstream',
   official: 'Official',
   fan: 'Fan Blog',
-  podcast: 'Podcast',
-  video: 'Video',
 };
 
 /**

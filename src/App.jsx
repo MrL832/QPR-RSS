@@ -19,7 +19,6 @@ const TABS = [
   { id: 'all', label: 'All Updates', cats: null },
   { id: 'main', label: 'Mainstream & Official', cats: ['mainstream', 'official'] },
   { id: 'fan', label: 'Fan Blogs & Opinion', cats: ['fan'] },
-  { id: 'media', label: 'Podcasts & Video', cats: ['podcast', 'video'] },
   { id: 'saved', label: 'Saved', cats: null },
 ];
 

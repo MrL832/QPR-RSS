@@ -1,7 +1,7 @@
 import { CATEGORIES, CATEGORY_LABELS } from '../config/feeds.config';
 
 /**
- * Category filter pills (Mainstream, Official, Fan Blog, Podcast, Video).
+ * Category filter pills (Mainstream, Official, Fan Blog).
  * Selecting none = show everything.
  */
 export default function CategoryPills({ active, onToggle, counts }) {

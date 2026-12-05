@@ -29,7 +29,7 @@ export default function Header({
               </h1>
               <p className="flex items-center gap-1.5 text-xs text-blue-100">
                 <Radio className="h-3.5 w-3.5" />
-                Queens Park Rangers — news, blogs, podcasts &amp; video
+                Queens Park Rangers — news, blogs &amp; opinion
               </p>
             </div>
           </div>
