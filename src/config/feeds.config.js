@@ -60,7 +60,7 @@ export const DEFAULT_FEEDS = [
   {
     id: 'loftforwords',
     name: 'Loft For Words (FansNetwork)',
-    url: 'https://www.fansnetwork.co.uk/football/queensparkrangers/rss.xml',
+    url: 'https://www.fansnetwork.co.uk/football/queensparkrangers/rss/',
     category: 'fan',
     type: 'rss',
     enabled: true,
@@ -68,9 +68,13 @@ export const DEFAULT_FEEDS = [
   {
     id: 'westlondonsport',
     name: 'West London Sport (QPR)',
-    url: 'https://www.westlondonsport.com/qpr/feed',
+    // West London Sport has no working QPR-specific feed (its /qpr/feed returns
+    // the empty "Comments on: QPR" comment feed). Use the site-wide feed and
+    // keep only QPR stories via the keyword filter.
+    url: 'https://www.westlondonsport.com/feed',
     category: 'fan',
     type: 'rss',
+    filterKeywords: QPR_FILTER_KEYWORDS,
     enabled: true,
   },
   {
