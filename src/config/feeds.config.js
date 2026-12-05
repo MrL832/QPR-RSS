@@ -62,14 +62,6 @@ export const CATEGORY_LABELS = {
 export const DEFAULT_FEEDS = [
   // --- Category A: Direct QPR Fan Sites & Local Press -----------------------
   {
-    id: 'indyrs',
-    name: "Independent R's",
-    url: 'https://www.indyrs.co.uk/feed/',
-    category: 'fan',
-    type: 'rss',
-    enabled: true,
-  },
-  {
     id: 'loftforwords',
     name: 'Loft For Words (FansNetwork)',
     url: 'https://www.fansnetwork.co.uk/football/queensparkrangers/rss.xml',
@@ -81,14 +73,6 @@ export const DEFAULT_FEEDS = [
     id: 'westlondonsport',
     name: 'West London Sport (QPR)',
     url: 'https://www.westlondonsport.com/qpr/feed',
-    category: 'fan',
-    type: 'rss',
-    enabled: true,
-  },
-  {
-    id: 'qpr1st',
-    name: 'QPR1st Supporters Trust',
-    url: 'https://www.qpr1st.com/feed/',
     category: 'fan',
     type: 'rss',
     enabled: true,
@@ -207,32 +191,6 @@ export const DEFAULT_FEEDS = [
     category: 'official',
     type: 'rss',
     filterKeywords: QPR_GN_KEYWORDS,
-    enabled: true,
-  },
-
-  // --- Category D: Podcasts & Video -----------------------------------------
-  {
-    id: 'w12-podcast',
-    name: 'W12 Podcast',
-    url: 'https://feeds.acast.com/public/shows/634d4ee65b98e3001119a519',
-    category: 'podcast',
-    type: 'podcast',
-    enabled: true,
-  },
-  {
-    id: 'hoopsa',
-    name: 'Hoopsa – A QPR Podcast',
-    url: 'https://anchor.fm/s/fd519944/podcast/rss',
-    category: 'podcast',
-    type: 'podcast',
-    enabled: true,
-  },
-  {
-    id: 'open-all-rs',
-    name: "Open All R's – The QPR Podcast",
-    url: 'https://feeds.acast.com/public/shows/open-all-rs',
-    category: 'podcast',
-    type: 'podcast',
     enabled: true,
   },
 ];

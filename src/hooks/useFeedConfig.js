@@ -14,9 +14,10 @@ import { loadFeedConfig, saveFeedConfig } from '../lib/storage';
  * Reconcile a stored config with the shipped defaults.
  *
  * Built-in feeds are always taken from the latest DEFAULT_FEEDS so that fixes
- * we ship (corrected URLs, added filterKeywords, …) reach returning users —
- * we only preserve the user's `enabled` toggle. Custom / imported feeds are
- * kept as-is.
+ * we ship (corrected URLs, added filterKeywords, removed sources, …) reach
+ * returning users — we only preserve the user's `enabled` toggle. Only the
+ * user's own custom feeds are appended back; anything else in storage that is
+ * no longer shipped (i.e. a removed built-in) is dropped.
  */
 function mergeWithDefaults(stored) {
   const byId = new Map(stored.map((f) => [f.id, f]));
@@ -25,7 +26,7 @@ function mergeWithDefaults(stored) {
     return existing ? { ...def, enabled: existing.enabled } : { ...def };
   });
   const builtinIds = new Set(DEFAULT_FEEDS.map((f) => f.id));
-  const extras = stored.filter((f) => !builtinIds.has(f.id));
+  const extras = stored.filter((f) => !builtinIds.has(f.id) && f.custom);
   return [...merged, ...extras];
 }
 
